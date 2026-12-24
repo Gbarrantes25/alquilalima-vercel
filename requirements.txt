@@ -1,0 +1,20 @@
+# Dependencias de AlquilaLima (Django 4.2 LTS)
+Django==4.2.20
+gunicorn==21.2.0
+dj-database-url==2.1.0
+whitenoise==6.6.0
+psycopg2-binary==2.9.9
+Pillow==10.3.0
+python-dotenv>=1.0.1
+
+# Almacenamiento de fotos/vouchers en Cloudinary (RECOMENDADO en Vercel;
+# plan gratuito). Solo se activa si defines CLOUDINARY_URL.
+# (0.3.0 es la última publicada en PyPI y funciona con Django 4.2;
+# la serie cloudinary 1.x es la compatible con ella.)
+django-cloudinary-storage==0.3.0
+cloudinary==1.49.0
+
+# Alternativa de almacenamiento: cualquier S3 (Cloudflare R2). Opcional:
+# solo se activa si defines S3_ENDPOINT_URL.
+django-storages==1.14.2
+boto3==1.34.144

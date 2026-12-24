@@ -1,0 +1,12 @@
+# Configuración de Vercel.
+#
+# Vercel detecta Django automáticamente (por manage.py) y usa el
+# WSGI_APPLICATION de config/settings.py; no hace falta api/index.py.
+# - Las dependencias salen de requirements.txt.
+# - Python se fija con el archivo .python-version (3.12).
+# - collectstatic lo ejecuta Vercel solo (STATIC_ROOT está definido) y
+#   sirve los estáticos desde su CDN.
+# - Este pyproject.toml SOLO declara el comando de build (no dependencias):
+#   tras instalar, Vercel ejecuta vercel_build.sh (migraciones + demo).
+[tool.vercel.scripts]
+build = "sh vercel_build.sh"

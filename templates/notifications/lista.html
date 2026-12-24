@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Notificaciones{% endblock %}
+
+{% block contenido %}
+<div class="contenedor py-8">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-primary-900">Notificaciones</h1>
+      <p class="texto-suave mt-1">Avisos de pagos, verificaciones y expiraciones.</p>
+    </div>
+    {% if notificaciones_no_leidas %}
+      <form method="post" action="{% url 'notifications:marcar-todas' %}">
+        {% csrf_token %}
+        <button class="btn btn--fantasma btn--compacto" type="submit">Marcar todas como leídas</button>
+      </form>
+    {% endif %}
+  </div>
+
+  {% if page_obj.object_list %}
+    <div class="flex flex-col gap-3">
+      {% for notificacion in page_obj.object_list %}
+        <a class="flex items-center justify-between gap-4 rounded-xl border px-5 py-4 transition-shadow hover:shadow-md
+                  {% if not notificacion.leida %}border-primary-200 border-l-4 border-l-primary-600 bg-primary-50/60{% else %}border-slate-200 bg-white{% endif %}"
+           href="{% url 'notifications:marcar' notificacion.pk %}">
+          <div class="min-w-0">
+            <p class="font-bold text-primary-900">{{ notificacion.titulo }}</p>
+            <p class="mt-0.5 text-sm text-slate-600">{{ notificacion.mensaje }}</p>
+            <p class="mt-0.5 text-xs text-slate-400">{{ notificacion.creado_en|date:'d/m/Y H:i' }}</p>
+          </div>
+          {% if not notificacion.leida %}
+            <span class="size-2.5 flex-shrink-0 rounded-full bg-accent-500" title="Nueva"></span>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+    {% if page_obj.has_previous or page_obj.has_next %}
+      <nav class="paginacion">
+        {% if page_obj.has_previous %}
+          <a class="paginacion__enlace" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+        <span class="paginacion__info">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="paginacion__enlace" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="vacio vacio--compacto">
+      <p>No tienes notificaciones por ahora.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
